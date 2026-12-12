@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0E1116;
+  --color-surface: #171B22;
+  --color-line: #262C36;
+  --color-paper: #E8E6E1;
+  --color-muted: #8B93A1;
+  --color-gold: #F5B544;
+  --color-coral: #FF6B5B;
+  --color-success: #4CC38A;
+  --color-sky: #6CB6FF;
+  --color-violet: #B692F6;
+  --color-category-concert: #FF6B5B;
+  --color-category-conference: #6CB6FF;
+  --color-category-sports: #4CC38A;
+  --color-category-theatre: #B692F6;
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-screen bg-ink font-sans text-paper antialiased;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+.brand-mark {
+  position: relative;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+.brand-mark::before,
+.brand-mark::after,
+.brand-mark span {
+  position: absolute;
+  display: block;
+  content: "";
+  background: var(--color-ink);
+}
+
+.brand-mark::before {
+  width: 1.1rem;
+  height: 0.22rem;
+  border-radius: 999px;
+}
+
+.brand-mark::after {
+  width: 0.22rem;
+  height: 1.1rem;
+  border-radius: 999px;
+}
+
+.brand-mark span {
+  width: 0.62rem;
+  height: 0.62rem;
+  transform: rotate(45deg);
+}
+
+.stage-panel {
+  background:
+    radial-gradient(ellipse at 70% 12%, color-mix(in srgb, var(--color-gold) 13%, transparent), transparent 34%),
+    linear-gradient(150deg, var(--color-surface), var(--color-ink) 76%);
+}
+
+.stage-orbit {
+  box-shadow: 0 0 80px color-mix(in srgb, var(--color-gold) 5%, transparent);
+}
+
+.stage-light {
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-gold) 34%, transparent), transparent 70%);
+  filter: blur(12px);
+}
+
+.stage-floor {
+  background: linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 95%, transparent), transparent);
+}

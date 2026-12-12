@@ -1,0 +1,7 @@
+# <type>(<scope>): <subject>   (types: test, feat, refactor, fix, docs, chore)
+# In the body, say RED / GREEN / REFACTOR and what the AI did vs what you did.
+# DELETE the trailer below on commits where no AI was used.
+
+
+
+Co-authored-by: Zed AI (<model you used>) <AI@users.noreply.github.com>

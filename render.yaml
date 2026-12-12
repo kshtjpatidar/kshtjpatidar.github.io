@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: event-ticket-booking-api
+    runtime: node
+    plan: 0.5c-512mb
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: node dist/src/scripts/seedAdmin.js && npm start
+    healthCheckPath: /api/health
+    disk:
+      name: event-ticket-booking-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: DATABASE_PATH
+        value: /var/data/event-ticket-booking.sqlite
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false

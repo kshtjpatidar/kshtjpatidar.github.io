@@ -1,0 +1,40 @@
+# Project rules: Event Ticket Booking System (read before every task)
+
+## Stack
+- Monorepo: /backend and /frontend.
+- Backend: Node 20+, TypeScript strict, Express, better-sqlite3 (file DB), zod, bcryptjs, jsonwebtoken, Vitest + Supertest.
+- Frontend: Vite, React 18 + TypeScript, Tailwind CSS, React Router, Vitest + React Testing Library.
+- Do NOT add a dependency without asking me first and giving a one-line reason.
+
+## Process (non-negotiable)
+1. TDD. When I say "tests only", write ONLY tests and do not touch src/. Never write tests and implementation in the same step.
+2. When I say "make it pass", write the MINIMUM code to turn the failing tests green. Nothing speculative.
+3. Refactor only when I ask, and only with all tests green.
+4. Run the test command yourself and paste the REAL output. Never say tests pass unless you ran them in this step.
+5. Before coding: give a plan in 6 bullets or fewer. After coding: list every file you changed.
+6. Never edit files I did not mention. Never delete or weaken a test to make it pass; if a test looks wrong, tell me why and wait.
+7. Do not run git commit. I commit myself.
+
+## Architecture
+- routes -> controllers -> services -> repositories.
+- Controllers: validate input (zod), call a service, map the result to HTTP. No business rules.
+- Services: all business rules. No Express types. No SQL.
+- Repositories: all SQL, parameterised queries only.
+- Inject Clock and repositories through constructors. Never call Date.now() or new Date() inside services; use clock.now().
+- Money is integer minor units internally. Dates are ISO-8601 UTC strings.
+
+## Code quality
+- TypeScript strict. No `any`, no non-null `!` without a comment saying why it is safe.
+- No dead code, unused exports, TODO stubs, placeholder data, or console.log.
+- Comments explain WHY (a business rule or invariant), never restate the code. Public functions get a one-line doc comment.
+- Errors: throw AppError(status, code, message, details?). One error middleware. Response shape: { "error": { "code", "message", "details"? } }.
+- Names are domain words (booking, seatsAvailable), not util/helper/manager/data.
+- Small functions, one reason to change. Do not invent abstractions that have a single caller.
+
+## Business rules (source of truth)
+- Event: id, code (unique, case-insensitive, stored trimmed + uppercase), name, venue, category (concert|conference|sports|theatre), startsAt, price, seatsAvailable.
+- Only admins create/update/delete events and add seats. Registration always creates role "user"; the client can never choose a role.
+- tickets must be an integer >= 1 and <= seatsAvailable. Invalid input is rejected and seatsAvailable never changes.
+- An event with startsAt <= now cannot be booked.
+- Booking stores user, event, tickets, totalPrice (price at booking time x tickets), bookedAt, status (confirmed|cancelled).
+- Cancel: only the booking owner, only while now < event.startsAt, never twice; cancelling returns the tickets to seatsAvailable.

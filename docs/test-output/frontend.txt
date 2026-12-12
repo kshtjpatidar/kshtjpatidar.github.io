@@ -1,0 +1,114 @@
+
+> event-ticket-booking-frontend@1.0.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 /Users/apple/Downloads/files/event-ticket-booking/frontend
+      Coverage enabled with v8
+
+ ✓ tests/features/events/FilterBar.test.tsx (6 tests) 2049ms
+   ✓ FilterBar (6)
+     ✓ debounces search input by 300ms and emits the filters object 1160ms
+     ✓ toggles a category chip and emits the selected category 380ms
+ ✓ tests/features/events/BookDialog.test.tsx (9 tests) 2792ms
+   ✓ BookDialog (9)
+     ✓ opens with one ticket and clamps the stepper between one and seats available 1625ms
+ ✓ tests/features/bookings/MyBookingsPage.test.tsx (6 tests) 2576ms
+   ✓ MyBookingsPage (6)
+     ✓ lists bookings newest first with event, booking, total, date, and status details 1384ms
+     ✓ confirms cancellation, posts the booking endpoint, updates the row, and shows a toast 457ms
+     ✓ shows a 409 server message and reloads bookings to refresh cancellation eligibility 307ms
+ ✓ tests/features/auth/LoginForm.test.tsx (4 tests) 2939ms
+   ✓ LoginForm (4)
+     ✓ shows inline errors for an empty email and password 1213ms
+     ✓ shows an inline error for an invalid email 603ms
+     ✓ shows the server message after a 401 response 522ms
+     ✓ disables submit while the login request is pending 589ms
+ ✓ tests/features/admin/AdminConsole.test.tsx (5 tests) 2921ms
+   ✓ AdminConsole (5)
+     ✓ is restricted to admins by AdminRoute 871ms
+     ✓ shows Edit, Delete, and Add seats actions for each event 588ms
+     ✓ asks for delete confirmation and removes the event after success 561ms
+     ✓ shows EVENT_HAS_BOOKINGS server text and keeps the event row 354ms
+     ✓ updates the event row after adding seats 543ms
+ ✓ tests/features/auth/RegisterForm.test.tsx (3 tests) 3511ms
+   ✓ RegisterForm (3)
+     ✓ shows inline errors for a missing name, invalid email, and short password 1809ms
+     ✓ registers, logs in automatically, and navigates to events 789ms
+     ✓ shows EMAIL_TAKEN beside the email field 909ms
+ ✓ tests/features/admin/EventForm.test.tsx (5 tests) 3843ms
+   ✓ EventForm (5)
+     ✓ requires code, name, venue, a future start, a valid price, and integer seats 1342ms
+     ✓ offers only the four event categories and validates dates, prices, and seats 1002ms
+     ✓ posts a valid event and calls onSaved with the created event 633ms
+     ✓ shows DUPLICATE_EVENT_CODE under the Code field 592ms
+ ✓ tests/features/admin/AddSeatsDialog.test.tsx (5 tests) 1547ms
+   ✓ AddSeatsDialog (5)
+     ✓ rejects non-positive integer seat additions:  919ms
+ ✓ tests/auth/AuthProvider.test.tsx (4 tests) 1008ms
+   ✓ AuthProvider (4)
+     ✓ stores the token and user after login 862ms
+ ✓ tests/lib/format.test.ts (2 tests) 120ms
+ ✓ tests/features/events/EventCard.test.tsx (3 tests) 1094ms
+   ✓ EventCard (3)
+     ✓ shows event details, category tint, price, seats, and an enabled Book button 940ms
+ ✓ tests/api/client.test.ts (4 tests) 58ms
+ ✓ tests/auth/ProtectedRoute.test.tsx (2 tests) 711ms
+   ✓ route guards (2)
+     ✓ shows a Forbidden page when a regular user visits an admin route 527ms
+ ✓ src/App.test.tsx (1 test) 931ms
+   ✓ Stagepass placeholder (1)
+     ✓ renders the event discovery page and its events link 927ms
+ ✓ tests/lib/eventStatus.test.ts (5 tests) 8ms
+
+ Test Files  15 passed (15)
+      Tests  64 passed (64)
+   Start at  19:32:28
+   Duration  16.17s (environment 50%, tests 28%, setup 13%, import 5%, worker 3%, transform 1%)
+
+Environment  jsdom was created 15 times · 46.98s total, 50% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    75.8 |    71.34 |   74.54 |   78.18 |                   
+ src               |   64.28 |       50 |      80 |   64.28 |                   
+  App.tsx          |      90 |    58.33 |      80 |      90 | 155               
+  main.tsx         |       0 |        0 |     100 |       0 | 8-13              
+ src/api           |   89.47 |    85.71 |      90 |   91.89 |                   
+  client.ts        |   89.47 |    85.71 |      90 |   91.89 | 26,31,35          
+ src/auth          |   84.44 |    77.77 |     100 |   84.44 |                   
+  AuthProvider.tsx |   84.84 |    80.95 |     100 |   84.84 | 19,38,46-47,84    
+  ...ctedRoute.tsx |   83.33 |    66.66 |     100 |   83.33 | 13,22             
+ src/components    |   65.85 |    52.77 |     100 |      65 |                   
+  AuthLayout.tsx   |     100 |      100 |     100 |     100 |                   
+  Badge.tsx        |     100 |      100 |     100 |     100 |                   
+  Button.tsx       |     100 |      100 |     100 |     100 |                   
+  Dialog.tsx       |   58.82 |    29.16 |     100 |   57.57 | 34-51             
+  Toast.tsx        |     100 |      100 |     100 |     100 |                   
+ ...features/admin |   83.33 |    78.32 |   75.51 |   84.61 |                   
+  ...atsDialog.tsx |   89.47 |    73.33 |     100 |   94.44 | 31                
+  AdminConsole.tsx |   70.14 |    56.52 |      56 |   71.92 | ...18,153,167-173 
+  EventForm.tsx    |   95.31 |    91.46 |      95 |   94.54 | 44,124,181        
+ src/features/auth |   98.48 |    90.74 |     100 |   98.46 |                   
+  LoginForm.tsx    |     100 |    95.83 |     100 |     100 | 51                
+  RegisterForm.tsx |   97.14 |    86.66 |     100 |   97.05 | 57                
+ ...tures/bookings |   89.09 |    86.36 |   88.23 |   93.75 |                   
+  ...kingsPage.tsx |   89.09 |    86.36 |   88.23 |   93.75 | 65,178-184        
+ ...eatures/events |   53.21 |    51.56 |      50 |   58.06 |                   
+  BookDialog.tsx   |      96 |    91.66 |     100 |      96 | 37                
+  EventCard.tsx    |   83.33 |      100 |      50 |   83.33 | 61                
+  EventsPage.tsx   |       0 |        0 |       0 |       0 | 15-102            
+  FilterBar.tsx    |   93.84 |    88.09 |     100 |   93.75 | 52,81,89,99       
+  filterParams.ts  |    4.54 |        0 |       0 |    6.25 | 8-36              
+  types.ts         |       0 |        0 |       0 |       0 |                   
+  useEvents.ts     |       0 |        0 |       0 |       0 | 16-51             
+ src/lib           |     100 |      100 |     100 |     100 |                   
+  eventStatus.ts   |     100 |      100 |     100 |     100 |                   
+  format.ts        |     100 |      100 |     100 |     100 |                   
+ src/types         |       0 |        0 |       0 |       0 |                   
+  api.ts           |       0 |        0 |       0 |       0 |                   
+-------------------|---------|----------|---------|---------|-------------------
