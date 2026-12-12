@@ -138,6 +138,8 @@ The project workflow in [`.rules`](.rules) is test-first: write tests before imp
 
 The API currently has no event-by-ID read endpoint, refresh tokens, or rate limiting. These limitations are also noted in the [API reference](docs/API.md).
 
+The free Render deployment stores SQLite data on an ephemeral filesystem. Render spins down free web services after 15 minutes without inbound traffic; when the service spins down, restarts, or redeploys, users, events, and bookings are lost. The start command runs migrations and reseeds the configured administrator on every boot, but it cannot preserve application data. Free services can take about a minute to wake and are suitable for demos, not persistent production data.
+
 ## My AI Usage
 
 TO BE WRITTEN BY THE AUTHOR
