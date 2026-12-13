@@ -12,7 +12,7 @@ interface UseEventsResult {
 }
 
 /** Loads events for the current filters and aborts requests when they become stale. */
-export function useEvents(filters: EventFilters): UseEventsResult {
+export function useEvents(filters: EventFilters, enabled = true): UseEventsResult {
   const params = searchParamsFromEventFilters(filters);
   const query = params.toString();
   const path = query ? `/api/events/search?${query}` : '/api/events';
@@ -23,6 +23,14 @@ export function useEvents(filters: EventFilters): UseEventsResult {
 
   useEffect(() => {
     const controller = new AbortController();
+
+    if (!enabled) {
+      setEvents([]);
+      setLoading(false);
+      setError(null);
+      return () => controller.abort();
+    }
+
     setLoading(true);
     setError(null);
 
@@ -42,7 +50,7 @@ export function useEvents(filters: EventFilters): UseEventsResult {
       });
 
     return () => controller.abort();
-  }, [path, requestVersion]);
+  }, [enabled, path, requestVersion]);
 
   const refetch = useCallback(() => {
     setRequestVersion((version) => version + 1);

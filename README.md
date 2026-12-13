@@ -4,6 +4,11 @@
 
 A web application for users to discover events and book or cancel tickets, with an administrator role for managing events and seat inventory.
 
+## Project links
+
+- **Public repository:** [github.com/kshtjpatidar/kshtjpatidar.github.io](https://github.com/kshtjpatidar/kshtjpatidar.github.io)
+- **Live frontend:** [kshtjpatidar.github.io](https://kshtjpatidar.github.io/)
+
 ## 2. Features mapped to the repository requirements
 
 The repository's business rules are recorded in [`.rules`](.rules); no separate assessment rubric is included.
@@ -142,4 +147,21 @@ The free Render deployment stores SQLite data on an ephemeral filesystem. Render
 
 ## My AI Usage
 
-TO BE WRITTEN BY THE AUTHOR
+### Tool used
+
+I used the AI agent integrated into Zed, powered by **GPT-6 Luna**. I used it as an assistant during implementation and troubleshooting, not as a substitute for reviewing or testing the project.
+
+### How I used it
+
+- Helped plan and implement the event-ticket-booking backend and React frontend in line with the repository's documented rules and test-first workflow.
+- Assisted with writing and refining automated tests and investigating failures. The backend and frontend coverage suites were rerun during this review to verify the reported results.
+- Helped troubleshoot deployment configuration and the “no events” behavior. The API can be healthy while the event list is empty because the fresh database has no seeded events; the startup seed creates the administrator, and an admin must create events.
+- Helped prepare deployment and project documentation, including this disclosure and the test report.
+
+### Reflection
+
+AI assistance was most useful when I could point it at a concrete problem and then verify the answer. For example, the “no events” issue was not evidence that the API was down: the health endpoint worked, but a fresh database had no event records because startup seeds only the administrator. Rerunning the coverage suites also caught that the README's old test report said 64 frontend tests when the current suite has 65. These checks reminded me not to treat generated explanations or documentation as authoritative without comparing them with the running app and actual test output.
+
+Overall, AI helped me move faster across implementation, debugging, deployment, and documentation, but it did not remove the need to understand the system and own the final decisions. I also need to be candid about unfinished submission evidence: the free deployment uses ephemeral SQLite storage, and the screenshots and complete session exports still need to be added rather than implied to exist.
+
+This is an AI-assisted draft based on the work recorded for this project. Please confirm that it matches your experience and adjust any wording that does not before submitting.

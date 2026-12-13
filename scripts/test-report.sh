@@ -28,6 +28,15 @@ else
   FRONTEND_RESULT="failed"
 fi
 
+# Vitest pads coverage table columns; trim trailing padding in the captured artifacts.
+trim_trailing_padding() {
+  local output_path="$1"
+  awk '{ sub(/[[:blank:]]+$/, ""); print }' "$output_path" >"$output_path.tmp"
+  mv "$output_path.tmp" "$output_path"
+}
+trim_trailing_padding "$BACKEND_OUTPUT"
+trim_trailing_padding "$FRONTEND_OUTPUT"
+
 format_counts() {
   local output_path="$1"
   local section="$2"

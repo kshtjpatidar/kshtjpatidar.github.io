@@ -6,7 +6,7 @@ import { formatDateTime, formatPrice } from '../../lib/format';
 interface EventCardProps {
   event: Event;
   now: Date;
-  onBook: (event: Event) => void;
+  onBook?: (event: Event) => void;
 }
 
 const categoryLabels: Record<EventCategory, string> = {
@@ -23,7 +23,7 @@ const categoryClasses: Record<EventCategory, string> = {
   theatre: 'text-category-theatre',
 };
 
-/** Renders event details and a booking button that reflects availability. */
+/** Renders event details and an optional booking button that reflects availability. */
 export function EventCard({ event, now, onBook }: EventCardProps) {
   const status = eventStatus(event, now);
   const buttonLabel = status === 'started' ? 'Started' : status === 'sold_out' ? 'Sold out' : 'Book';
@@ -56,13 +56,15 @@ export function EventCard({ event, now, onBook }: EventCardProps) {
             {event.seatsAvailable} seats left
           </p>
         </div>
-        <Button
-          disabled={status !== 'available'}
-          onClick={() => onBook(event)}
-          className="shrink-0 disabled:border disabled:border-line disabled:bg-ink disabled:text-muted"
-        >
-          {buttonLabel}
-        </Button>
+        {onBook && (
+          <Button
+            disabled={status !== 'available'}
+            onClick={() => onBook(event)}
+            className="shrink-0 disabled:border disabled:border-line disabled:bg-ink disabled:text-muted"
+          >
+            {buttonLabel}
+          </Button>
+        )}
       </div>
     </article>
   );

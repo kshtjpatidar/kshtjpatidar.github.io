@@ -8,6 +8,8 @@ import { EventsPage } from './features/events/EventsPage';
 import { AdminConsole } from './features/admin/AdminConsole';
 import { MyBookingsPage } from './features/bookings/MyBookingsPage';
 import { Button } from './components/Button';
+import { EventCard } from './features/events/EventCard';
+import { useEvents } from './features/events/useEvents';
 
 function SiteNavigation() {
   const { user, logout } = useAuth();
@@ -56,6 +58,10 @@ function SiteNavigation() {
 }
 
 function LandingPage() {
+  const { user } = useAuth();
+  const { events, loading, error, refetch } = useEvents({}, Boolean(user));
+  const now = new Date();
+
   return (
     <>
       <main>
@@ -80,12 +86,12 @@ function LandingPage() {
               Find the music, stories, and shared nights that make a city feel like yours.
               One good plan starts with being there.
             </p>
-            <a
-              href="#events"
+            <Link
+              to="/events"
               className="mt-9 inline-flex min-h-11 items-center gap-3 rounded-full bg-gold px-6 py-4 text-sm font-bold text-ink shadow-[0_10px_35px_color-mix(in_srgb,var(--color-gold)_18%,transparent)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               Explore events <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
             <div className="mt-12 flex max-w-md items-start gap-4 border-t border-line pt-6">
               <span className="mt-1 h-10 w-px shrink-0 bg-coral" aria-hidden="true" />
               <p className="text-sm leading-6 text-muted">
@@ -128,16 +134,80 @@ function LandingPage() {
         </section>
 
         <section id="events" className="border-t border-line bg-surface/55">
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 py-14 sm:px-10 md:flex-row md:items-end md:justify-between md:py-20 lg:px-12">
-            <div>
-              <p className="mb-3 text-xs font-bold tracking-[0.2em] text-category-sports">UP NEXT</p>
-              <h2 className="font-display text-3xl font-medium tracking-[-0.03em] text-paper sm:text-4xl">
-                The lights are warming up.
-              </h2>
+          <div className="mx-auto w-full max-w-7xl px-6 py-14 sm:px-10 md:py-20 lg:px-12">
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="mb-3 text-xs font-bold tracking-[0.2em] text-category-sports">UP NEXT</p>
+                <h2 className="font-display text-3xl font-medium tracking-[-0.03em] text-paper sm:text-4xl">
+                  Upcoming events
+                </h2>
+              </div>
+              {user && !loading && !error && events.length > 0 && (
+                <p className="text-sm text-muted">
+                  Showing {Math.min(events.length, 3)} of {events.length} events
+                </p>
+              )}
             </div>
-            <p className="max-w-md text-sm leading-6 text-muted">
-              Event discovery is coming soon. Check back to find what’s happening around you.
-            </p>
+
+            {!user ? (
+              <div className="rounded-3xl border border-line bg-surface px-6 py-10 text-center">
+                <p className="text-sm leading-6 text-muted">Sign in to see upcoming events and reserve your seat.</p>
+                <Link
+                  to="/login"
+                  className="mt-5 inline-flex min-h-11 items-center rounded-full bg-gold px-5 py-3 text-sm font-bold text-ink transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                >
+                  Log in to discover events
+                </Link>
+              </div>
+            ) : loading ? (
+              <div role="status" aria-label="Loading event previews" className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {Array.from({ length: 3 }, (_, index) => (
+                  <div key={index} className="min-h-64 animate-pulse rounded-3xl border border-line bg-surface p-6" aria-hidden="true">
+                    <div className="h-3 w-24 rounded bg-line" />
+                    <div className="mt-8 h-6 w-3/4 rounded bg-line" />
+                    <div className="mt-4 h-4 w-1/2 rounded bg-line" />
+                    <div className="mt-10 border-t border-dashed border-line pt-6">
+                      <div className="h-5 w-20 rounded bg-line" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : error ? (
+              <div role="alert" className="rounded-3xl border border-line bg-surface px-6 py-10 text-center">
+                <p className="font-display text-2xl text-paper">Events could not load</p>
+                <p className="mt-3 text-sm text-muted">{error}</p>
+                <Button className="mt-6" onClick={refetch}>Try again</Button>
+              </div>
+            ) : events.length === 0 ? (
+              <div className="rounded-3xl border border-line bg-surface px-6 py-10 text-center">
+                <h3 className="font-display text-2xl text-paper">No upcoming events yet</h3>
+                <p className="mt-3 text-sm text-muted">Check back soon to see what’s happening around you.</p>
+                {user.role === 'admin' && (
+                  <Link
+                    to="/admin"
+                    className="mt-5 inline-flex min-h-11 items-center rounded-full border border-line px-5 py-3 text-sm font-semibold text-paper transition hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                  >
+                    Add an event
+                  </Link>
+                )}
+              </div>
+            ) : (
+              <>
+                <div aria-label="Featured upcoming events" className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                  {events.slice(0, 3).map((event) => (
+                    <EventCard key={event.id} event={event} now={now} />
+                  ))}
+                </div>
+                <div className="mt-8 text-center">
+                  <Link
+                    to="/events"
+                    className="inline-flex min-h-11 items-center rounded-full border border-line px-5 py-3 text-sm font-semibold text-paper transition hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                  >
+                    View all events
+                  </Link>
+                </div>
+              </>
+            )}
           </div>
         </section>
       </main>
