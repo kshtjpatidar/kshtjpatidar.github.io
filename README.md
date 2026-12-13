@@ -137,7 +137,23 @@ The project workflow in [`.rules`](.rules) is test-first: write tests before imp
 
 ## 10. Screenshots
 
-`docs/screenshots/` is currently empty, so there are no screenshots to embed yet.
+The screenshots below show the application with fictional demo events. The full set of supplied captures is included in [`docs/screenshots/`](docs/screenshots/).
+
+### Event discovery
+
+![Upcoming events with filters and event cards](docs/screenshots/event-discovery.png)
+
+### Booking tickets
+
+![Ticket quantity and total in the booking dialog](docs/screenshots/booking-dialog.png)
+
+### Admin event management
+
+![Admin event list with inventory and management actions](docs/screenshots/admin-events.png)
+
+### Confirmed booking
+
+![A confirmed ticket booking in My bookings](docs/screenshots/my-bookings.png)
 
 ## 11. Known limitations
 
